@@ -15,7 +15,7 @@ import java.util.List;
 public class PhoneController {
 
     @Autowired
-    private  PhoneRepo phoneRepo;
+    private PhoneRepo phoneRepo;
 
     //    public PhoneController(PhoneRepo phoneRepo) {
 //        this.phoneRepo = phoneRepo;
@@ -26,9 +26,13 @@ public class PhoneController {
         return new ResponseEntity<>(save, HttpStatus.CREATED);
     }
 
-    @DeleteMapping
-    public void deletePhone() {
-
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletePhone(@PathVariable Integer id) {
+        if (phoneRepo.existsById(id)) {
+            phoneRepo.deleteById(id);
+            return new ResponseEntity<>("Successfully Deleted ...", HttpStatus.OK);
+        }
+        return new ResponseEntity<>("Not Found Data....", HttpStatus.OK);
     }
 
     @PutMapping
@@ -36,9 +40,9 @@ public class PhoneController {
     }
 
     @GetMapping
-    public ResponseEntity<List <Phone>> getAllPhone() {
+    public ResponseEntity<List<Phone>> getAllPhone() {
         List<Phone> all = phoneRepo.findAll();
-        return new ResponseEntity<>(all,HttpStatus.OK);
+        return new ResponseEntity<>(all, HttpStatus.OK);
 
 
    /* @GetMapping
