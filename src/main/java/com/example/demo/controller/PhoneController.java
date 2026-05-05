@@ -40,5 +40,11 @@ public class PhoneController {
         List<Phone> all = phoneRepo.findAll();
         return new ResponseEntity<>(all,HttpStatus.OK);
 
+
+   /* @GetMapping
+    public List <Phone> getAllPhone() {
+        List<Phone> all = phoneRepo.findAll();
+        return all;*/
+
     }
 }
